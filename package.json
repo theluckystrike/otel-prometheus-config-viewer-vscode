@@ -59,10 +59,10 @@
             "filenamePattern": "otel-collector-config.yml"
           },
           {
-            "filenamePattern": "*otel*config*.yaml"
+            "filenamePattern": "*.otel.yaml"
           },
           {
-            "filenamePattern": "*otel*config*.yml"
+            "filenamePattern": "*.otel.yml"
           },
           {
             "filenamePattern": "prometheus.yml"
