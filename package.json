@@ -1,0 +1,344 @@
+{
+  "name": "zovo-otel-prometheus-config-viewer",
+  "displayName": "OTel & Prometheus Config View",
+  "description": "Inspect otel-collector-config.yaml, prometheus.yml, alertmanager.yml and alerts.yml offline in VS Code: receiver-processor-exporter pipeline DAG, scrape jobs table, and alert rule severity audit with zero cloud calls.",
+  "version": "0.1.0",
+  "publisher": "zovo",
+  "license": "MIT",
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#0F172A",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/theluckystrike/otel-prometheus-config-viewer-vscode"
+  },
+  "bugs": {
+    "url": "https://github.com/theluckystrike/otel-prometheus-config-viewer-vscode/issues"
+  },
+  "homepage": "https://github.com/theluckystrike/otel-prometheus-config-viewer-vscode#readme",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "keywords": [
+    "opentelemetry",
+    "otel",
+    "prometheus",
+    "alertmanager",
+    "observability",
+    "monitoring",
+    "alerts",
+    "viewer"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onUri",
+    "onCustomEditor:zovo-otelview.viewer"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "zovo-otelview.viewer",
+        "displayName": "OTel & Prometheus Config View",
+        "selector": [
+          {
+            "filenamePattern": "otel-collector-config.yaml"
+          },
+          {
+            "filenamePattern": "otel-collector-config.yml"
+          },
+          {
+            "filenamePattern": "*otel*config*.yaml"
+          },
+          {
+            "filenamePattern": "*otel*config*.yml"
+          },
+          {
+            "filenamePattern": "prometheus.yml"
+          },
+          {
+            "filenamePattern": "prometheus.yaml"
+          },
+          {
+            "filenamePattern": "alertmanager.yml"
+          },
+          {
+            "filenamePattern": "alertmanager.yaml"
+          },
+          {
+            "filenamePattern": "alerts.yml"
+          },
+          {
+            "filenamePattern": "alerts.yaml"
+          },
+          {
+            "filenamePattern": "*.alerts.yml"
+          },
+          {
+            "filenamePattern": "*.alerts.yaml"
+          }
+        ],
+        "priority": "default"
+      }
+    ],
+    "commands": [
+      {
+        "command": "zovoOtelview.openWith",
+        "title": "Open in OTel & Prometheus Config View",
+        "category": "OTel & Prometheus Config View",
+        "icon": "$(pulse)"
+      },
+      {
+        "command": "zovoOtelview.openSample",
+        "title": "Open the Sample OTel Collector Config",
+        "category": "OTel & Prometheus Config View"
+      },
+      {
+        "command": "zovoOtelview.openWalkthrough",
+        "title": "Get Started",
+        "category": "OTel & Prometheus Config View"
+      },
+      {
+        "command": "zovoOtelview.moreViewers",
+        "title": "More free tools by Zovo",
+        "category": "OTel & Prometheus Config View"
+      },
+      {
+        "command": "zovoOtelview.supportDeveloper",
+        "title": "Support the developer",
+        "category": "OTel & Prometheus Config View"
+      },
+      {
+        "command": "zovoOtelview.auditObsConfig",
+        "title": "Audit OTel & Prometheus configs (Pro, 1 free try)",
+        "category": "OTel & Prometheus Config View"
+      },
+      {
+        "command": "zovoOtelview.diffObsConfigs",
+        "title": "Compare two observability configs (Pro, 1 free try)",
+        "category": "OTel & Prometheus Config View"
+      },
+      {
+        "command": "zovoOtelview.exportObsInventory",
+        "title": "Export pipeline & alert inventory (Pro, 1 free try)",
+        "category": "OTel & Prometheus Config View"
+      },
+      {
+        "command": "zovoOtelview.zovoPro.auditObsConfig",
+        "title": "Zovo Pro: Audit OTel & Prometheus configs"
+      },
+      {
+        "command": "zovoOtelview.zovoPro.diffObsConfigs",
+        "title": "Zovo Pro: Compare two observability configs"
+      },
+      {
+        "command": "zovoOtelview.zovoPro.exportObsInventory",
+        "title": "Zovo Pro: Export pipeline & alert inventory"
+      },
+      {
+        "command": "zovoOtelview.zovoTitle.auditObsConfig",
+        "title": "Zovo Pro: Audit OTel & Prometheus configs"
+      },
+      {
+        "command": "zovoOtelview.zovoTitle.diffObsConfigs",
+        "title": "Zovo Pro: Compare two observability configs"
+      },
+      {
+        "command": "zovoOtelview.zovoTitle.exportObsInventory",
+        "title": "Zovo Pro: Export pipeline & alert inventory"
+      },
+      {
+        "command": "zovoOtelview.getPro",
+        "title": "Get Zovo Pro (USD 19 once, all Zovo extensions)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoOtelview.payWithPayPal",
+        "title": "Pay for Zovo Pro with PayPal (USD 19, team of 5 USD 59)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoOtelview.unlockWithSponsors",
+        "title": "I already paid: activate with GitHub Sponsors",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoOtelview.enterLicenseKey",
+        "title": "Enter Zovo Pro license key",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoOtelview.removeLicense",
+        "title": "Remove Zovo Pro from this editor",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoOtelview.payByCard",
+        "title": "Pay for Zovo Pro by card (USD 19)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoOtelview.enterKey",
+        "title": "Enter a key",
+        "category": "Zovo Pro"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "zovoOtelview.zovoTitle.auditObsConfig",
+          "when": "activeCustomEditorId == 'zovo-otelview.viewer' && config.zovoOtelview.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoOtelview.zovoTitle.diffObsConfigs",
+          "when": "activeCustomEditorId == 'zovo-otelview.viewer' && config.zovoOtelview.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoOtelview.zovoTitle.exportObsInventory",
+          "when": "activeCustomEditorId == 'zovo-otelview.viewer' && config.zovoOtelview.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "zovoOtelview.openWith",
+          "when": "resourceFilename =~ /^(otel-collector-config\\.ya?ml|.*otel.*config.*\\.ya?ml|prometheus\\.ya?ml|alertmanager\\.ya?ml|alerts\\.ya?ml|.+\\.alerts\\.ya?ml)$/i && !explorerResourceIsFolder",
+          "group": "navigation@9"
+        },
+        {
+          "command": "zovoOtelview.zovoPro.auditObsConfig",
+          "when": "resourceFilename =~ /^(otel-collector-config\\.ya?ml|.*otel.*config.*\\.ya?ml|prometheus\\.ya?ml|alertmanager\\.ya?ml|alerts\\.ya?ml|.+\\.alerts\\.ya?ml)$/i && !explorerResourceIsFolder && config.zovoOtelview.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoOtelview.zovoPro.diffObsConfigs",
+          "when": "resourceFilename =~ /^(otel-collector-config\\.ya?ml|.*otel.*config.*\\.ya?ml|prometheus\\.ya?ml|alertmanager\\.ya?ml|alerts\\.ya?ml|.+\\.alerts\\.ya?ml)$/i && !explorerResourceIsFolder && config.zovoOtelview.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoOtelview.zovoPro.exportObsInventory",
+          "when": "resourceFilename =~ /^(otel-collector-config\\.ya?ml|.*otel.*config.*\\.ya?ml|prometheus\\.ya?ml|alertmanager\\.ya?ml|alerts\\.ya?ml|.+\\.alerts\\.ya?ml)$/i && !explorerResourceIsFolder && config.zovoOtelview.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "zovoOtelview.auditObsConfig",
+          "when": "config.zovoOtelview.showProTools"
+        },
+        {
+          "command": "zovoOtelview.diffObsConfigs",
+          "when": "config.zovoOtelview.showProTools"
+        },
+        {
+          "command": "zovoOtelview.exportObsInventory",
+          "when": "config.zovoOtelview.showProTools"
+        },
+        {
+          "command": "zovoOtelview.zovoPro.auditObsConfig",
+          "when": "false"
+        },
+        {
+          "command": "zovoOtelview.zovoPro.diffObsConfigs",
+          "when": "false"
+        },
+        {
+          "command": "zovoOtelview.zovoPro.exportObsInventory",
+          "when": "false"
+        },
+        {
+          "command": "zovoOtelview.zovoTitle.auditObsConfig",
+          "when": "false"
+        },
+        {
+          "command": "zovoOtelview.zovoTitle.diffObsConfigs",
+          "when": "false"
+        },
+        {
+          "command": "zovoOtelview.zovoTitle.exportObsInventory",
+          "when": "false"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "OTel & Prometheus Config View",
+      "properties": {
+        "zovoOtelview.maxFileMB": {
+          "type": "number",
+          "default": 16,
+          "minimum": 1,
+          "maximum": 128,
+          "description": "Observability config files up to this size open in OTel & Prometheus Config View."
+        },
+        "zovoOtelview.pageSize": {
+          "type": "number",
+          "default": 100,
+          "minimum": 20,
+          "maximum": 500,
+          "description": "Parsed pipelines, scrape jobs and alert rules shown on one page."
+        },
+        "zovoOtelview.showProTools": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the Zovo Pro tools (observability audit, config diff and pipeline inventory export) in the Command Palette, the Explorer menu, the editor title menu and the viewer toolbar. Everything free stays visible."
+        },
+        "zovoOtelview.askForRating": {
+          "type": "boolean",
+          "default": true,
+          "description": "Ask once for a store rating after 3 observability configs open without an error across 2 days. Choosing No thanks never asks again. Nothing is sent anywhere."
+        },
+        "zovoOtelview.showSupportLinks": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the small Rate, More free tools and Zovo Pro links at the bottom of the viewer. Nothing is sent anywhere."
+        },
+        "zovo.otelview.trial.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the 7-day Zovo Pro trial button in the Pro panel."
+        }
+      }
+    },
+    "walkthroughs": [
+      {
+        "id": "zovoOtelview.start",
+        "title": "Get started with OTel & Prometheus Config View",
+        "description": "Inspect otel-collector-config.yaml, prometheus.yml, alertmanager.yml and alerts.yml offline in VS Code.",
+        "steps": [
+          {
+            "id": "open",
+            "title": "Open an observability config",
+            "description": "Click any otel-collector-config.yaml, prometheus.yml, alertmanager.yml or alerts.yml file in the Explorer, or run Open in OTel & Prometheus Config View.\n[Open the sample OTel Collector config](command:zovoOtelview.openSample)",
+            "media": {
+              "image": "images/screenshot.png",
+              "altText": "An otel-collector-config.yaml file open in the viewer showing receiver-processor-exporter pipeline DAG, scrape jobs, alert rules and static findings."
+            },
+            "completionEvents": [
+              "onCommand:zovoOtelview.openSample"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node scripts/test.js",
+    "package": "npx -y @vscode/vsce@3 package --no-dependencies"
+  },
+  "sponsor": {
+    "url": "https://github.com/sponsors/theluckystrike/sponsorships?tier_id=679878"
+  }
+}

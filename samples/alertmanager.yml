@@ -1,0 +1,17 @@
+global:
+  resolve_timeout: 5m
+
+route:
+  receiver: pagerduty-primary
+  group_by: [alertname, cluster, service]
+  group_wait: 30s
+  group_interval: 5m
+  repeat_interval: 4h
+
+receivers:
+  - name: pagerduty-primary
+    pagerduty_configs:
+      - routing_key: "${PAGERDUTY_KEY}"
+  - name: slack-warnings
+    slack_configs:
+      - channel: "#alerts"
