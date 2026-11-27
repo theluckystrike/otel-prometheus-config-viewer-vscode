@@ -8,8 +8,7 @@ Inspect `otel-collector-config.yaml`, `prometheus.yml`, `alertmanager.yml` and `
 
 - `otel-collector-config.yaml` and `otel-collector-config.yml` receivers, processors, exporters, extensions and `service.pipelines`.
 - `prometheus.yml` and `prometheus.yaml` global intervals, `scrape_configs` jobs, static targets, relabel configs and remote write endpoints.
-- `alertmanager.yml` and `alertmanager.yaml` routing trees, receivers and inhibit rules.
-- `alerts.yml` and `*.alerts.yml` Prometheus alert and recording rule groups.
+- `alertmanager.yml` routing trees, receivers and inhibit rules, plus `alerts.yml` and `*.alerts.yml` Prometheus alert and recording rule groups.
 - Any matching file via the Command Palette or Explorer context menu (Open in OTel & Prometheus Config View).
 - Nothing to install, no collector or Prometheus binary invoked, no cloud or network calls.
 
